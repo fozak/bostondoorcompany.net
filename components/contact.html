@@ -54,8 +54,16 @@
                   </div>
 
                   <div class="col-12">
-                    <input type="text" name="address" class="form-control form-control-lg" placeholder="Project Address (e.g. 123 Main St, Boston, MA) *" required>
-                    <div class="invalid-feedback">Property address is required.</div>
+                    <div class="d-flex gap-3">
+                      <div class="flex-grow-1">
+                        <input type="text" name="address" class="form-control form-control-lg" placeholder="Street Address (e.g. 123 Main St) *" required>
+                        <div class="invalid-feedback">Street address is required.</div>
+                      </div>
+                      <div style="min-width:180px;">
+                        <input type="text" name="city" class="form-control form-control-lg" placeholder="City / Town *" required>
+                        <div class="invalid-feedback">City is required.</div>
+                      </div>
+                    </div>
                   </div>
 
                   <div class="col-12">
@@ -87,15 +95,32 @@
 <script>
   document.getElementById('estimate-form').addEventListener('submit', function(e) {
     const address = this.querySelector('[name="address"]');
+    const city = this.querySelector('[name="city"]');
+    let valid = true;
+
     if (!address.value.trim()) {
       e.preventDefault();
       address.classList.add('is-invalid');
-      address.focus();
+      if (valid) address.focus();
+      valid = false;
     } else {
       address.classList.remove('is-invalid');
     }
+
+    if (!city.value.trim()) {
+      e.preventDefault();
+      city.classList.add('is-invalid');
+      if (valid) city.focus();
+      valid = false;
+    } else {
+      city.classList.remove('is-invalid');
+    }
   });
+
   document.querySelector('[name="address"]').addEventListener('input', function() {
+    this.classList.remove('is-invalid');
+  });
+  document.querySelector('[name="city"]').addEventListener('input', function() {
     this.classList.remove('is-invalid');
   });
 </script>

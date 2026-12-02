@@ -7,11 +7,12 @@
 
     <div class="row justify-content-center">
       <div class="col-xl-6 col-md-8">
-        <div class="port-box">
-          <img src="/images/IMG_1582.jpeg" alt="Mahogany double door restoration Boston">
+        <div class="port-box" onclick="openLightbox()" style="cursor:pointer;">
+          <img src="/images/IMG_1582.jpeg" alt="Custom mahogany double doors with flush bolt Boston" style="width:100%; height:500px; object-fit:cover; object-position:center top;">
           <div class="port-label">
-            <p class="h6 text-uppercase mb-1">Hardwood Door Restoration</p>
+            <p class="h6 text-uppercase mb-1">Custom Flush Bolt on Mahogany Double Doors</p>
             <small><i class="fa fa-tag text-primary me-1"></i>Door Restoration</small>
+            <small class="ms-3"><i class="fa fa-search-plus text-primary me-1"></i>Click to view gallery</small>
           </div>
         </div>
       </div>
@@ -24,3 +25,37 @@
     </div>
   </div>
 </section>
+
+<!-- Lightbox -->
+<div id="lightbox" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,.92); z-index:9999; overflow-y:auto;" onclick="closeLightbox()">
+  <button onclick="closeLightbox()" style="position:fixed; top:1rem; right:1.5rem; background:none; border:none; color:#fff; font-size:2.5rem; cursor:pointer; z-index:10000;">&times;</button>
+  <div class="container py-5" onclick="event.stopPropagation()">
+    <div class="row g-3">
+
+      <div class="col-md-4"><img src="/images/IMG_1582.jpeg" class="img-fluid rounded" alt="Mahogany double doors with flush bolt"></div>
+      <div class="col-md-4"><img src="/images/door-repair-02.jpg" class="img-fluid rounded" alt="Historic door repair Boston"></div>
+      <div class="col-md-4"><img src="/images/door-installation-02.jpg" class="img-fluid rounded" alt="Entry door installation Boston"></div>
+      <div class="col-md-4"><img src="/images/door-restoration-02.jpg" class="img-fluid rounded" alt="Hardwood door restoration Boston"></div>
+      <div class="col-md-4"><img src="/images/door-hardware-02.jpg" class="img-fluid rounded" alt="Premium hardware upgrade Boston"></div>
+      <div class="col-md-4"><img src="/images/finish-carpentry-02.jpg" class="img-fluid rounded" alt="Custom entryway millwork Boston"></div>
+      <div class="col-md-4"><img src="/images/custom-doors-02.jpg" class="img-fluid rounded" alt="Bespoke custom door Boston"></div>
+    </div>
+    <div class="text-center mt-4">
+      <a href="/gallery.html" class="btn btn-primary btn-lg px-5">View Full Gallery <i class="fa fa-arrow-right ms-2"></i></a>
+    </div>
+  </div>
+</div>
+
+<script>
+function openLightbox() {
+  document.getElementById('lightbox').style.display = 'block';
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox() {
+  document.getElementById('lightbox').style.display = 'none';
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeLightbox();
+});
+</script>

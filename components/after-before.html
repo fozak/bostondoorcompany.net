@@ -43,11 +43,13 @@
     .then(r => { if (!r.ok) throw new Error('db.json ' + r.status); return r.json(); })
     .then(data => {
       const fileSet = new Set(data.files);
-      const pairs = data.files
+      let pairs = data.files
         .filter(f => f.includes('.before.'))
         .map(f => ({ before: f, after: f.replace('.before.', '.after.') }))
         .filter(p => fileSet.has(p.after))
         .filter((_, i) => !SKIP.has(i));
+
+      pairs = pairs.slice(0, pairs.length - 1);
 
       if (!pairs.length) return;
 
